@@ -65,7 +65,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        for ($attempt = 0; $attempt < 5; $attempt++) {
+        for ($attempt = 0; $attempt < 10; $attempt++) {
             $this->post(route('login.store'), [
                 'email' => $user->email,
                 'password' => 'wrong-password',

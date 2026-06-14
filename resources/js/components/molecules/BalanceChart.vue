@@ -89,31 +89,22 @@ function formatDayLabel(date: string) {
                 stroke-width="2.5"
                 stroke-linejoin="round"
                 stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
             />
-
-            <g v-for="point in points" :key="point.date">
-                <circle :cx="point.x" :cy="point.y" r="3.5" fill="var(--color-primary)" />
-                <text
-                    :x="point.x"
-                    :y="height - 6"
-                    text-anchor="middle"
-                    class="fill-muted-foreground text-[10px] font-medium uppercase"
-                >
-                    {{ formatDayLabel(point.date) }}
-                </text>
-            </g>
         </svg>
 
         <TooltipProvider>
             <Tooltip v-for="point in points" :key="point.date">
                 <TooltipTrigger as-child>
                     <span
-                        class="absolute size-4 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full"
+                        class="absolute flex size-5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
                         :style="{
                             left: `${(point.x / width) * 100}%`,
                             top: `${(point.y / height) * 100}%`,
                         }"
-                    />
+                    >
+                        <span class="size-2 rounded-full bg-primary ring-2 ring-card" />
+                    </span>
                 </TooltipTrigger>
                 <TooltipContent>
                     <p class="font-medium">{{ formatDayLabel(point.date) }}</p>
@@ -121,5 +112,16 @@ function formatDayLabel(date: string) {
                 </TooltipContent>
             </Tooltip>
         </TooltipProvider>
+
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 flex h-5 items-center">
+            <span
+                v-for="point in points"
+                :key="point.date"
+                class="absolute -translate-x-1/2 text-[11px] font-medium uppercase tabular-nums text-muted-foreground"
+                :style="{ left: `clamp(1.25rem, ${(point.x / width) * 100}%, calc(100% - 1.25rem))` }"
+            >
+                {{ formatDayLabel(point.date) }}
+            </span>
+        </div>
     </div>
 </template>

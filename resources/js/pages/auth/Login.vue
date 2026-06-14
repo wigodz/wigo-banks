@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
+import { request } from '@/routes/password';
 
 const form = useForm({
     email: '',
@@ -61,6 +62,7 @@ function submit() {
                     <Checkbox id="remember" v-model="form.remember" />
                     <span>Lembrar de mim</span>
                 </Label>
+                <TextLink :href="request()" class="text-sm">Esqueceu sua senha?</TextLink>
             </div>
 
             <Button

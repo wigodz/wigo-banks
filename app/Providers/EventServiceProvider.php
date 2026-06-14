@@ -3,11 +3,13 @@
 namespace App\Providers;
 
 use App\Events\DepositCompleted;
+use App\Events\PasswordResetCodeRequested;
 use App\Events\TransferReceived;
 use App\Events\TwoFactorCodeRequested;
 use App\Events\UserCreated;
 use App\Events\WithdrawalCodeRequested;
 use App\Listeners\DepositCompleted\SendDepositCompletedNotification;
+use App\Listeners\PasswordResetCodeRequested\SendPasswordResetCodeNotification;
 use App\Listeners\TransferReceived\SendTransferReceivedNotification;
 use App\Listeners\TwoFactorCodeRequested\SendTwoFactorCodeNotification;
 use App\Listeners\UserCreated\LogUserCreated;
@@ -38,6 +40,10 @@ class EventServiceProvider extends ServiceProvider
 
         TwoFactorCodeRequested::class => [
             SendTwoFactorCodeNotification::class,
+        ],
+
+        PasswordResetCodeRequested::class => [
+            SendPasswordResetCodeNotification::class,
         ],
 
         WithdrawalCodeRequested::class => [

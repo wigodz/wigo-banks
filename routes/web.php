@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,11 +11,20 @@ Route::middleware('guest')->group(function () {
     Route::inertia('login', 'auth/Login')->name('login');
     Route::inertia('register', 'auth/Register')->name('register');
 
-    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
-    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.store');
+    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.store');
 
     Route::get('two-factor-challenge', [AuthController::class, 'twoFactorChallenge'])->name('two-factor.challenge');
-    Route::post('two-factor-challenge', [AuthController::class, 'confirmTwoFactor'])->middleware('throttle:5,1')->name('two-factor.confirm');
+    Route::post('two-factor-challenge', [AuthController::class, 'confirmTwoFactor'])->middleware('throttle:10,1')->name('two-factor.confirm');
+
+    Route::get('forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:10,1')->name('password.email');
+
+    Route::get('reset-password/code', [PasswordResetController::class, 'verify'])->name('password.verify');
+    Route::post('reset-password/code', [PasswordResetController::class, 'confirm'])->middleware('throttle:10,1')->name('password.confirm');
+
+    Route::get('reset-password', [PasswordResetController::class, 'create'])->name('password.create');
+    Route::post('reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:10,1')->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
