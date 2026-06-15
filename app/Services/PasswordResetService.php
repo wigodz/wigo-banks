@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\PasswordReset;
 use App\Events\PasswordResetCodeRequested;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
@@ -87,6 +88,8 @@ class PasswordResetService
         ]);
 
         $this->clear();
+
+        event(new PasswordReset($user));
 
         return $user;
     }

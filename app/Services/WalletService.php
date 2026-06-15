@@ -6,8 +6,10 @@ use App\Abstracts\AbstractService;
 use App\Enums\MovementType;
 use App\Enums\OperationType;
 use App\Events\DepositCompleted;
+use App\Events\TransactionReversed;
 use App\Events\TransferReceived;
 use App\Events\WithdrawalCodeRequested;
+use App\Events\WithdrawalCompleted;
 use App\Models\FinancialStatement;
 use App\Models\User;
 use App\Repositories\WalletRepository;
@@ -163,6 +165,10 @@ class WalletService extends AbstractService
             event(new TransferReceived($entity->receiver, $entity->requester, $entity->amount));
         }
 
+        if ($entity->operation_type === OperationType::Withdrawal) {
+            event(new WithdrawalCompleted($entity->receiver, $entity->amount));
+        }
+
         return $entity;
     }
 
@@ -268,7 +274,11 @@ class WalletService extends AbstractService
 
         $reversals = $originals->map(fn (FinancialStatement $original) => $this->buildReversal($original))->all();
 
-        return $this->repository->createReversals($originals, $reversals);
+        $reversal = $this->repository->createReversals($originals, $reversals);
+
+        event(new TransactionReversed($user, $statement));
+
+        return $reversal;
     }
 
     private function validateReverseRequest(?FinancialStatement $statement, Collection $originals): void

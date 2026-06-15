@@ -8,7 +8,7 @@ class LogUserCreated
 {
     public function handle($event): void
     {
-        Log::info('Usuário criado', [
+        Log::channel('audit')->info('Usuário criado', [
             'hash' => $event->user->hash,
             'email' => $event->user->email,
         ]);

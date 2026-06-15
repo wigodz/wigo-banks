@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Events\TwoFactorCodeRequested;
+use App\Events\UserLoggedIn;
+use App\Events\UserLoggedOut;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -86,6 +88,8 @@ class AuthService
 
         session()->forget(['auth.two_factor.user_id', 'auth.two_factor.remember']);
 
+        event(new UserLoggedIn($user));
+
         return $user;
     }
 
@@ -94,6 +98,8 @@ class AuthService
         $user->tokens()->each(fn ($token) => $token->revoke());
 
         Auth::guard('web')->logout();
+
+        event(new UserLoggedOut($user));
     }
 
     private function twoFactorCacheKey(User $user): string
